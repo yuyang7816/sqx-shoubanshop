@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.sqx</groupId>
+    <artifactId>sqx-common</artifactId>
+    <version>0.1</version>
+  </parent>
+  <groupId>com.sqx</groupId>
+  <artifactId>sqx-common-sms</artifactId>
+  <version>0.1</version>
+  <properties>
+    <aliyun-ecs.version>5.1.2</aliyun-ecs.version>
+    <qcloudsms.version>1.0.6</qcloudsms.version>
+  </properties>
+  <dependencies>
+    <dependency>
+      <groupId>com.sqx</groupId>
+      <artifactId>sqx-common-redis</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.github.qcloudsms</groupId>
+      <artifactId>qcloudsms</artifactId>
+      <version>${qcloudsms.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.aliyun</groupId>
+      <artifactId>ecs20140526</artifactId>
+      <version>${aliyun-ecs.version}</version>
+    </dependency>
+  </dependencies>
+</project>

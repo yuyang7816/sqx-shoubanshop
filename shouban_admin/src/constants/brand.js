@@ -1,0 +1,5 @@
+export const BRAND_NAME = '省钱兄手办盲盒商城'
+export const BRAND_ADMIN_TITLE = '省钱兄手办盲盒商城'
+export const BRAND_ADMIN_SUFFIX = '省钱兄手办盲盒商城'
+export const BRAND_COMPANY = '西安省钱兄网络科技有限公司'
+export const BRAND_LOGO_TEXT = '省'

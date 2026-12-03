@@ -1,0 +1,388 @@
+﻿export const protectedRoutes = [
+  {
+    path: '/404',
+    name: 'not-found',
+    component: () => import('@/views/NotFoundView.vue'),
+    meta: { title: '页面不存在', hidden: true },
+  },
+  {
+    path: '/dashboard',
+    name: 'dashboard',
+    component: () => import('@/views/DashboardView.vue'),
+    meta: { title: '数据统计', icon: 'DataBoard', affix: true },
+  },
+  {
+    path: '/users',
+    name: 'users',
+    component: () => import('@/views/user/UserListView.vue'),
+    meta: { title: 'C端用户', icon: 'User' },
+  },
+  {
+    path: '/business/banners',
+    name: 'business-banners',
+    component: () => import('@/views/business/HomeDecorationView.vue'),
+    meta: { title: '首页装修', icon: 'Picture' },
+  },
+  {
+    path: '/mall',
+    name: 'mall',
+    redirect: '/business/mall-goods',
+    meta: { title: '商城管理', icon: 'Goods' },
+    children: [
+      {
+        path: '/business/mall-goods',
+        name: 'business-mall-goods',
+        component: () => import('@/views/business/MallGoodsView.vue'),
+        meta: { title: '商品管理', icon: 'Goods', permission: 'mall:goods:list' },
+      },
+      {
+        path: '/business/mall-category',
+        name: 'business-mall-category',
+        component: () => import('@/views/business/MallCategoryView.vue'),
+        meta: { title: '商品分类', icon: 'Menu', permission: 'mall:category:list' },
+      },
+      {
+        path: '/business/mall-brand',
+        name: 'business-mall-brand',
+        component: () => import('@/views/business/MallBrandView.vue'),
+        meta: { title: '品牌管理', icon: 'CollectionTag' },
+      },
+      {
+        path: '/business/mall-dimension',
+        name: 'business-mall-dimension',
+        component: () => import('@/views/business/MallDimensionView.vue'),
+        meta: { title: '规格维度', icon: 'Grid' },
+      },
+      {
+        path: '/business/mall-order',
+        name: 'business-mall-order',
+        component: () => import('@/views/business/MallOrderView.vue'),
+        meta: { title: '订单管理', icon: 'List', permission: 'mall:order:list' },
+      },
+      {
+        path: '/business/mall-refund',
+        name: 'business-mall-refund',
+        component: () => import('@/views/business/MallRefundView.vue'),
+        meta: { title: '售后管理', icon: 'RefreshLeft' },
+      },
+      {
+        path: '/business/logistics-detail',
+        name: 'business-logistics-detail',
+        component: () => import('@/views/business/LogisticsDetailView.vue'),
+        meta: { title: '物流详情', hidden: true, activeMenu: '/business/mall-order' },
+      },
+    ],
+  },
+  {
+    path: '/prize',
+    name: 'prize',
+    redirect: '/business/prize-plus-pack',
+    meta: { title: '抽奖管理', icon: 'Trophy' },
+    children: [
+      {
+        path: '/business/prize-plus-pack',
+        name: 'business-prize-plus-pack',
+        component: () => import('@/views/business/PrizePlusPackView.vue'),
+        meta: { title: 'PLUS赏套系', icon: 'Present', permission: 'prize:plus:list' },
+      },
+      {
+        path: '/business/prize-fan-pack',
+        name: 'business-prize-fan-pack',
+        component: () => import('@/views/business/PrizeFanPackView.vue'),
+        meta: { title: '一番赏套系', icon: 'Trophy', permission: 'prize:fan:list' },
+      },
+      {
+        path: '/business/prize-draw-order',
+        name: 'business-prize-draw-order',
+        component: () => import('@/views/business/PrizeDrawOrderView.vue'),
+        meta: { title: '抽奖订单', icon: 'Ticket', permission: 'prize:draw:list' },
+      },
+    ],
+  },
+  {
+    path: '/welfare',
+    name: 'welfare',
+    redirect: '/business/welfare-house',
+    meta: { title: '福利管理', icon: 'House' },
+    children: [
+      {
+        path: '/business/welfare-house',
+        name: 'business-welfare-house',
+        component: () => import('@/views/business/WelfareHouseView.vue'),
+        meta: { title: '赏屋管理', icon: 'House', permission: 'welfare:house:list' },
+      },
+      {
+        path: '/business/welfare-task',
+        name: 'business-welfare-task',
+        component: () => import('@/views/business/WelfareTaskView.vue'),
+        meta: { title: '任务配置', icon: 'Finished', permission: 'welfare:task:list' },
+      },
+      {
+        path: '/business/welfare-turntable',
+        name: 'business-welfare-turntable',
+        component: () => import('@/views/business/WelfareTurntableView.vue'),
+        meta: { title: '转盘配置', icon: 'Refresh', permission: 'welfare:turntable:list' },
+      },
+      {
+        path: '/business/welfare-cdk',
+        name: 'business-welfare-cdk',
+        component: () => import('@/views/business/WelfareCdkView.vue'),
+        meta: { title: 'CDK管理', icon: 'Key', permission: 'welfare:cdk:list' },
+      },
+    ],
+  },
+  {
+    path: '/business/coupon-template',
+    name: 'business-coupon-template',
+    component: () => import('@/views/business/CouponTemplateView.vue'),
+    meta: { title: '优惠券管理', icon: 'Discount', permission: 'coupon:template:list' },
+  },
+  {
+    path: '/cabinet',
+    name: 'cabinet',
+    redirect: '/cabinet-bag',
+    meta: { title: '赏袋管理', icon: 'Box' },
+    children: [
+      {
+        path: '/cabinet-bag',
+        name: 'cabinet-bag',
+        component: () => import('@/views/business/CabinetBagView.vue'),
+        meta: { title: '赏袋查询', icon: 'Box', permission: 'cabinet:bag:page' },
+      },
+      {
+        path: '/business/cabinet-delivery',
+        name: 'business-cabinet-delivery',
+        component: () => import('@/views/business/CabinetDeliveryView.vue'),
+        meta: { title: '赏袋发货', icon: 'Van', permission: 'mall:delivery:list' },
+      },
+    ],
+  },
+  {
+    path: '/finance',
+    name: 'finance',
+    redirect: '/finance/withdraw-records',
+    meta: { title: '财务中心', icon: 'Wallet' },
+    children: [
+      {
+        path: '/finance/withdraw-records',
+        name: 'finance-withdraw-records',
+        component: () => import('@/views/business/WithdrawRecordView.vue'),
+        meta: { title: '提现审核记录', icon: 'Money' },
+      },
+      {
+        path: '/finance/withdrawal-accounts',
+        name: 'finance-withdrawal-accounts',
+        component: () => import('@/views/business/WithdrawalAccountView.vue'),
+        meta: { title: '用户提现账户', icon: 'CreditCard' },
+      },
+    ],
+  },
+  {
+    path: '/message',
+    name: 'message',
+    redirect: '/business/messages',
+    meta: { title: '消息客服', icon: 'Bell' },
+    children: [
+      {
+        path: '/business/messages',
+        name: 'business-messages',
+        component: () => import('@/views/business/MessagesView.vue'),
+        meta: { title: '消息管理', icon: 'Bell' },
+      },
+      {
+        path: '/business/customer-chat',
+        name: 'business-customer-chat',
+        component: () => import('@/views/business/CustomerChatView.vue'),
+        meta: { title: '在线客服', icon: 'Service' },
+      },
+    ],
+  },
+  {
+    path: '/cancel-account',
+    name: 'cancel-account',
+    component: () => import('@/views/business/CancelAccountView.vue'),
+    meta: { title: '账号注销', icon: 'RemoveFilled', permission: 'cancelAccount:list' },
+  },
+  {
+    path: '/content/cancel-account',
+    redirect: '/cancel-account',
+    meta: { hidden: true, activeMenu: '/cancel-account' },
+  },
+  {
+    path: '/content',
+    name: 'content',
+    redirect: '/content/help',
+    meta: { title: '内容管理', icon: 'Document' },
+    children: [
+      {
+        path: '/content/help',
+        name: 'content-help',
+        component: () => import('@/views/business/HelpArticleView.vue'),
+        meta: { title: '帮助中心文章', icon: 'QuestionFilled', permission: 'help:article:list' },
+      },
+      {
+        path: '/content/feedback',
+        name: 'content-feedback',
+        component: () => import('@/views/business/FeedbackView.vue'),
+        meta: { title: '用户意见反馈', icon: 'ChatDotRound', permission: 'feedback:list' },
+      },
+      {
+        path: '/content/protocol/user',
+        name: 'content-protocol-user',
+        component: () => import('@/views/settings/ConfigSectionView.vue'),
+        meta: { title: '用户服务协议', icon: 'Document', configSection: 'prot-user' },
+      },
+      {
+        path: '/content/protocol/privacy',
+        name: 'content-protocol-privacy',
+        component: () => import('@/views/settings/ConfigSectionView.vue'),
+        meta: { title: '隐私政策', icon: 'Lock', configSection: 'prot-privacy' },
+      },
+      {
+        path: '/content/protocol/delivery',
+        name: 'content-protocol-delivery',
+        component: () => import('@/views/settings/ConfigSectionView.vue'),
+        meta: { title: '发货须知说明', icon: 'Van', configSection: 'prot-delivery' },
+      },
+      {
+        path: '/content/protocol/plus-draw',
+        name: 'content-protocol-plus-draw',
+        component: () => import('@/views/settings/ConfigSectionView.vue'),
+        meta: { title: 'PLUS赏玩法说明', icon: 'Present', configSection: 'prot-plus-draw' },
+      },
+      {
+        path: '/content/protocol/fan-draw',
+        name: 'content-protocol-fan-draw',
+        component: () => import('@/views/settings/ConfigSectionView.vue'),
+        meta: { title: '一番赏玩法说明', icon: 'Trophy', configSection: 'prot-fan-draw' },
+      },
+      {
+        path: '/content/about',
+        name: 'content-about',
+        component: () => import('@/views/settings/ConfigSectionView.vue'),
+        meta: { title: '关于我们页面', icon: 'InfoFilled', configSection: 'about' },
+      },
+    ],
+  },
+  {
+    path: '/settings',
+    name: 'settings',
+    redirect: '/settings/mall-freight',
+    meta: { title: '经营设置', icon: 'Operation' },
+    children: [
+      {
+        path: '/settings/mall-freight',
+        name: 'settings-mall-freight',
+        component: () => import('@/views/settings/ConfigSectionView.vue'),
+        meta: { title: '商城运费规则', icon: 'Van', configSection: 'mall-freight' },
+      },
+      {
+        path: '/settings/logistics',
+        name: 'settings-logistics',
+        component: () => import('@/views/settings/ConfigSectionView.vue'),
+        meta: { title: '物流查询配置', icon: 'Location', configSection: 'logistics' },
+      },
+      {
+        path: '/settings/invite',
+        name: 'settings-invite',
+        component: () => import('@/views/settings/ConfigSectionView.vue'),
+        meta: { title: '邀请推广配置', icon: 'Share', configSection: 'invite' },
+      },
+      {
+        path: '/settings/customer-service',
+        name: 'settings-customer-service',
+        component: () => import('@/views/settings/ConfigSectionView.vue'),
+        meta: { title: '客服联系方式', icon: 'Service', configSection: 'customer-service' },
+      },
+    ],
+  },
+  {
+    path: '/system/configs',
+    name: 'system-configs',
+    component: () => import('@/views/system/SystemConfigView.vue'),
+    meta: { title: '系统配置', icon: 'Tools', permission: 'sys:config:list' },
+  },
+  {
+    path: '/system-config',
+    redirect: '/system/configs',
+    meta: { hidden: true },
+  },
+  {
+    path: '/system/file-storage',
+    redirect: { path: '/system/configs', query: { panel: 'file-storage' } },
+    meta: { hidden: true, activeMenu: '/system/configs' },
+  },
+  {
+    path: '/system/sms-settings',
+    redirect: { path: '/system/configs', query: { panel: 'sms-settings' } },
+    meta: { hidden: true, activeMenu: '/system/configs' },
+  },
+  {
+    path: '/system/sms-templates',
+    redirect: { path: '/system/configs', query: { panel: 'sms-templates' } },
+    meta: { hidden: true, activeMenu: '/system/configs' },
+  },
+  {
+    path: '/system/feature-switches',
+    redirect: { path: '/system/configs', query: { panel: 'feature-switches' } },
+    meta: { hidden: true, activeMenu: '/system/configs' },
+  },
+  {
+    path: '/system/wechat-oauth',
+    redirect: { path: '/system/configs', query: { panel: 'feature-switches' } },
+    meta: { hidden: true, activeMenu: '/system/configs' },
+  },
+  {
+    path: '/system',
+    name: 'system',
+    redirect: '/system/admins',
+    meta: { title: '系统管理', icon: 'Setting' },
+    children: [
+      {
+        path: '/system/admins',
+        name: 'system-admins',
+        component: () => import('@/views/system/AdminManagerView.vue'),
+        meta: { title: '管理员管理', icon: 'UserFilled', permission: 'sys:user:list' },
+      },
+      {
+        path: '/system/roles',
+        name: 'system-roles',
+        component: () => import('@/views/system/RoleManagerView.vue'),
+        meta: { title: '角色管理', icon: 'Avatar', permission: 'sys:role:list' },
+      },
+      {
+        path: '/system/menus',
+        name: 'system-menus',
+        component: () => import('@/views/system/MenuManagerView.vue'),
+        meta: { title: '菜单管理', icon: 'Menu', permission: 'sys:menu:list' },
+      },
+      {
+        path: '/system/permissions',
+        name: 'system-permissions',
+        component: () => import('@/views/system/PermissionManagerView.vue'),
+        meta: { title: '权限管理', icon: 'Lock', permission: 'sys:menu:list' },
+      },
+      {
+        path: '/system/dicts',
+        name: 'system-dicts',
+        component: () => import('@/views/system/DictManagerView.vue'),
+        meta: { title: '字典管理', icon: 'Notebook', permission: 'sys:dict:list' },
+      },
+      {
+        path: '/system/logs',
+        name: 'system-logs',
+        component: () => import('@/views/system/LogManagerView.vue'),
+        meta: { title: '操作日志', icon: 'DocumentCopy', permission: 'sys:log:list' },
+      },
+    ],
+  },
+]
+
+export const whiteRoutes = [
+  {
+    path: '/login',
+    name: 'login',
+    component: () => import('@/views/LoginView.vue'),
+    meta: { title: '登录' },
+  },
+]

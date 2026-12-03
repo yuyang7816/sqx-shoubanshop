@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.sqx.app.coin.db.mapper.PlusCoinLedgerMapper">
+
+    <select id="sumInvitePlusCoinByUserIds" resultType="com.sqx.app.coin.domain.vo.UserInvitePlusCoinSumVo">
+        SELECT user_id AS userId,
+               IFNULL(SUM(CASE WHEN biz_type IN (5, 11) THEN amount ELSE 0 END), 0) AS level1PlusCoin,
+               IFNULL(SUM(CASE WHEN biz_type = 12 THEN amount ELSE 0 END), 0) AS level2PlusCoin
+        FROM tb_plus_coin_ledger
+        WHERE direction = 1
+          AND biz_type IN (5, 11, 12)
+          AND user_id IN
+          <foreach collection="userIds" item="userId" open="(" separator="," close=")">
+              #{userId}
+          </foreach>
+        GROUP BY user_id
+    </select>
+
+</mapper>

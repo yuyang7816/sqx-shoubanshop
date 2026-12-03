@@ -1,0 +1,611 @@
+/* 管理后台右侧内容区：浅色工作区 + 品牌色交互 */
+
+.admin-shell {
+  --admin-link-color: #a67c2e;
+  --admin-link-hover: #8b6914;
+  --admin-gold-text: #1a1a1a;
+  --admin-table-bg: #ffffff;
+  --admin-table-hover-bg: #faf6eb;
+  --admin-btn-bg: #c8a85a;
+  --admin-btn-text: #ffffff;
+  --admin-btn-hover-bg: #b89848;
+  --admin-btn-active-bg: #a88840;
+  --admin-btn-radius: 8px;
+}
+
+/* 页面内部容器默认不重复铺底，由工作区容器承接底色 */
+.admin-frame .admin-workspace .tab-bar,
+.admin-frame .admin-workspace .page-card--plain,
+.admin-frame .admin-workspace .page-card__header,
+.admin-frame .admin-workspace .page-card__body {
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.admin-frame .el-main.admin-main,
+.admin-main .page-card--plain {
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.admin-main {
+  --admin-gold: var(--brand);
+  --admin-gold-dark: var(--brand-dark);
+  --admin-gold-light: var(--brand-light);
+  --admin-gold-text: #1a1a1a;
+  --admin-link-color: #a67c2e;
+  --admin-link-hover: #8b6914;
+  --ink: #394152;
+  --muted: #7b8498;
+  --line: rgba(101, 115, 145, 0.18);
+
+  --el-color-primary: var(--admin-gold);
+  --el-color-primary-dark-2: var(--admin-gold-dark);
+  --el-text-color-primary: #394152;
+  --el-text-color-regular: #586275;
+  --el-text-color-secondary: #7b8498;
+  --el-text-color-placeholder: #b3a691;
+  --el-border-color: rgba(101, 115, 145, 0.18);
+  --el-border-color-light: rgba(101, 115, 145, 0.12);
+  --el-border-color-lighter: rgba(101, 115, 145, 0.08);
+  --el-bg-color: transparent;
+  --el-bg-color-page: transparent;
+  --el-bg-color-overlay: var(--card-bg);
+  --el-fill-color: transparent;
+  --el-fill-color-blank: var(--card-bg);
+  --el-fill-color-light: transparent;
+  --el-fill-color-lighter: transparent;
+  --el-card-bg-color: transparent;
+
+  --el-table-bg-color: var(--admin-table-bg);
+  --el-table-tr-bg-color: var(--admin-table-bg);
+  --el-table-header-bg-color: #f8f9fc;
+  --el-table-row-hover-bg-color: var(--admin-table-hover-bg);
+  --el-table-current-row-bg-color: var(--admin-table-hover-bg);
+  --el-table-border-color: var(--line);
+  --el-table-header-text-color: var(--ink);
+  --el-table-text-color: var(--el-text-color-regular);
+
+  background: none !important;
+  background-color: transparent !important;
+}
+
+/* 纯 div 页面容器（替代 el-card，彻底无铺底） */
+.admin-main .page-card--plain,
+.admin-main .page-card--plain .page-card__header,
+.admin-main .page-card--plain .page-card__body {
+  background: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.admin-main .page-card--plain .page-card__header {
+  padding-bottom: 12px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--line) !important;
+}
+
+.admin-main .page-card--plain .page-card__body {
+  padding: 0;
+}
+
+/* 页面容器层：全部透明 */
+.admin-main > *,
+.admin-main .home-decoration,
+.admin-main .banner-panel,
+.admin-main .el-tabs,
+.admin-main .el-tabs__header,
+.admin-main .el-tabs__nav-wrap,
+.admin-main .el-tabs__content,
+.admin-main .el-tab-pane {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* 覆盖 EP 组件在元素上自带的 CSS 变量（否则会读 :root 的深色值） */
+.admin-main .el-card,
+.admin-main .page-card,
+.admin-main .metric-card {
+  --el-card-bg-color: transparent !important;
+  --el-fill-color-blank: transparent !important;
+}
+
+.admin-main .el-table {
+  --el-table-bg-color: var(--admin-table-bg) !important;
+  --el-table-tr-bg-color: var(--admin-table-bg) !important;
+  --el-table-header-bg-color: #f8f9fc !important;
+  --el-table-expanded-cell-bg-color: var(--admin-table-bg) !important;
+  --el-fill-color-blank: var(--admin-table-bg) !important;
+}
+
+/* 卡片/容器：完全透明，仅保留标题区分 */
+.admin-main .el-card,
+.admin-main .page-card,
+.admin-main .metric-card,
+.admin-main .el-card__header,
+.admin-main .el-card__body,
+.admin-main .el-result,
+.admin-main .el-result__icon,
+.admin-main .el-result__title,
+.admin-main .el-result__subtitle,
+.admin-main .el-result__extra {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.admin-main .el-card__header {
+  border-bottom: 1px solid var(--line) !important;
+  padding-bottom: 12px;
+  margin-bottom: 4px;
+}
+
+.admin-main .card-header strong {
+  color: var(--ink);
+}
+
+.admin-main .el-form-item__label,
+.admin-main .search-grid .el-form-item__label {
+  color: var(--ink) !important;
+  font-weight: 500;
+}
+
+/* 输入框保留轻微底色，便于识别 */
+.admin-main .el-input__wrapper,
+.admin-main .el-select__wrapper,
+.admin-main .el-textarea__inner {
+  background-color: #f7f9fd !important;
+  box-shadow: 0 0 0 1px var(--line) inset !important;
+}
+
+.admin-main .el-input__wrapper:hover,
+.admin-main .el-select__wrapper:hover,
+.admin-main .el-textarea__inner:hover {
+  box-shadow: 0 0 0 1px rgba(200, 168, 90, 0.45) inset !important;
+}
+
+.admin-main .el-input__wrapper.is-focus,
+.admin-main .el-select__wrapper.is-focused,
+.admin-main .el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px var(--admin-gold) inset, 0 0 0 2px rgba(245, 216, 138, 0.16) !important;
+}
+
+.admin-main .el-input__inner,
+.admin-main .el-textarea__inner,
+.admin-main .el-select__selected-item,
+.admin-main .el-select__placeholder {
+  color: var(--ink) !important;
+}
+
+/* ---------- 表格：白底 + 固定列不透明 ---------- */
+.admin-main .el-table,
+.admin-main .el-table__inner-wrapper,
+.admin-main .el-table__body-wrapper,
+.admin-main .el-table__header-wrapper,
+.admin-main .el-table__footer-wrapper,
+.admin-main .el-table__empty-block {
+  background: var(--admin-table-bg) !important;
+  background-color: var(--admin-table-bg) !important;
+}
+
+.admin-main .el-table th.el-table__cell,
+.admin-main .el-table td.el-table__cell,
+.admin-main .el-table tr {
+  background: var(--admin-table-bg) !important;
+  background-color: var(--admin-table-bg) !important;
+  color: var(--el-text-color-regular) !important;
+}
+
+.admin-main .el-table th.el-table__cell {
+  background: #f8f9fc !important;
+  background-color: #f8f9fc !important;
+  color: var(--ink) !important;
+  font-weight: 600;
+}
+
+.admin-main .el-table .cell {
+  color: inherit;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-main .el-table .table-actions-column .cell {
+  overflow: visible;
+  white-space: normal;
+}
+
+.admin-main .el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell {
+  background: var(--admin-table-hover-bg) !important;
+  background-color: var(--admin-table-hover-bg) !important;
+}
+
+.admin-main .el-table__fixed,
+.admin-main .el-table__fixed-right,
+.admin-main .el-table__fixed-header-wrapper,
+.admin-main .el-table__fixed-body-wrapper,
+.admin-main .el-table__fixed-footer-wrapper,
+.admin-main .el-table__fixed-right-patch,
+.admin-main .el-table-fixed-column--left,
+.admin-main .el-table-fixed-column--right {
+  background: var(--admin-table-bg) !important;
+  background-color: var(--admin-table-bg) !important;
+}
+
+.admin-main .el-table__fixed .el-table__body tr > td.el-table__cell,
+.admin-main .el-table__fixed-right .el-table__body tr > td.el-table__cell,
+.admin-main .el-table-fixed-column--left.el-table__cell,
+.admin-main .el-table-fixed-column--right.el-table__cell {
+  background: var(--admin-table-bg) !important;
+  background-color: var(--admin-table-bg) !important;
+}
+
+.admin-main .el-table th.el-table-fixed-column--right,
+.admin-main .el-table th.el-table-fixed-column--left {
+  background: #f8f9fc !important;
+  background-color: #f8f9fc !important;
+}
+
+.admin-main .el-table--enable-row-hover .el-table__fixed-body-wrapper tr:hover > td.el-table__cell,
+.admin-main .el-table--enable-row-hover .el-table__fixed-right .el-table__body tr:hover > td.el-table__cell,
+.admin-main .el-table--enable-row-hover .el-table__body tr:hover > td.el-table-fixed-column--right,
+.admin-main .el-table--enable-row-hover .el-table__body tr:hover > td.el-table-fixed-column--left {
+  background: var(--admin-table-hover-bg) !important;
+  background-color: var(--admin-table-hover-bg) !important;
+}
+
+.admin-main .el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background: #fafbfd !important;
+  background-color: #fafbfd !important;
+}
+
+.admin-main .el-table--striped .el-table__body tr.el-table__row--striped td.el-table-fixed-column--right,
+.admin-main .el-table--striped .el-table__body tr.el-table__row--striped td.el-table-fixed-column--left {
+  background: #fafbfd !important;
+  background-color: #fafbfd !important;
+}
+
+.admin-main .el-table--striped.el-table--enable-row-hover .el-table__body tr.el-table__row--striped:hover > td.el-table__cell,
+.admin-main .el-table--striped.el-table--enable-row-hover .el-table__body tr.el-table__row--striped:hover > td.el-table-fixed-column--right,
+.admin-main .el-table--striped.el-table--enable-row-hover .el-table__body tr.el-table__row--striped:hover > td.el-table-fixed-column--left {
+  background: var(--admin-table-hover-bg) !important;
+  background-color: var(--admin-table-hover-bg) !important;
+}
+
+/* ---------- 文字链接：订单号 / 用户昵称 ---------- */
+.admin-shell .admin-text-link {
+  color: var(--admin-link-color, #a67c2e);
+  cursor: pointer;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.admin-shell .admin-text-link:hover {
+  color: var(--admin-link-hover, #8b6914);
+  text-decoration: underline;
+}
+
+.admin-shell .admin-text-link:focus-visible {
+  outline: 2px solid rgba(245, 216, 138, 0.45);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.admin-main .el-table__inner-wrapper::before,
+.admin-main .el-table__border-left-patch,
+.admin-main .el-table--border::after,
+.admin-main .el-table--border::before {
+  background-color: var(--line) !important;
+}
+
+.admin-main .el-descriptions,
+.admin-main .el-descriptions__body,
+.admin-main .el-descriptions__table,
+.admin-main .el-descriptions__cell,
+.admin-main .el-descriptions__label,
+.admin-main .el-descriptions__content {
+  background: transparent !important;
+  color: var(--el-text-color-regular);
+}
+
+.admin-main .el-descriptions.is-bordered .el-descriptions__cell {
+  border-color: var(--line);
+}
+
+/* ---------- 用户详情侧栏：无全屏遮罩，仅右侧滑出 ---------- */
+.admin-user-detail-drawer__overlay {
+  background-color: transparent !important;
+  pointer-events: none;
+}
+
+.admin-user-detail-drawer {
+  pointer-events: auto;
+  box-shadow: -8px 0 24px rgba(28, 32, 56, 0.12);
+  border-left: 1px solid var(--line);
+}
+
+.admin-user-detail-drawer .el-drawer__header {
+  margin-bottom: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-user-detail-drawer .el-drawer__body {
+  padding-top: 12px;
+}
+
+/* ---------- 按钮：无边框、纯色填充 ---------- */
+.admin-main .el-button:not(.is-link):not(.is-text),
+.admin-shell .el-dialog__footer .el-button:not(.is-link):not(.is-text),
+.admin-shell .el-message-box__btns .el-button:not(.is-link):not(.is-text),
+.admin-shell .el-drawer__footer .el-button:not(.is-link):not(.is-text) {
+  border: none !important;
+  box-shadow: none !important;
+  font-weight: 600;
+}
+
+.admin-main .el-button--primary:not(.is-link):not(.is-text),
+.admin-shell .el-message-box__btns .el-button--primary,
+.admin-shell .el-dialog__footer .el-button--primary {
+  --el-button-bg-color: var(--admin-btn-bg);
+  --el-button-border-color: transparent;
+  --el-button-text-color: var(--admin-btn-text);
+  --el-button-hover-bg-color: var(--admin-btn-hover-bg);
+  --el-button-hover-border-color: transparent;
+  --el-button-hover-text-color: var(--admin-btn-text);
+  --el-button-active-bg-color: var(--admin-btn-active-bg);
+  --el-button-active-border-color: transparent;
+  background: var(--admin-btn-bg) !important;
+  color: var(--admin-btn-text) !important;
+}
+
+.admin-main .el-button--primary:not(.is-link):not(.is-text):hover,
+.admin-shell .el-message-box__btns .el-button--primary:hover,
+.admin-shell .el-dialog__footer .el-button--primary:hover {
+  background: var(--admin-btn-hover-bg) !important;
+  color: var(--admin-btn-text) !important;
+}
+
+.admin-main .el-button--primary:not(.is-link):not(.is-text):active,
+.admin-shell .el-message-box__btns .el-button--primary:active,
+.admin-shell .el-dialog__footer .el-button--primary:active {
+  background: var(--admin-btn-active-bg) !important;
+}
+
+.admin-main .el-button--primary.is-plain:not(.is-link):not(.is-text),
+.admin-shell .el-dialog__footer .el-button--primary.is-plain {
+  --el-button-bg-color: rgba(245, 216, 138, 0.22);
+  --el-button-border-color: transparent;
+  --el-button-text-color: #8b6914;
+  --el-button-hover-bg-color: rgba(245, 216, 138, 0.34);
+  --el-button-hover-border-color: transparent;
+  --el-button-hover-text-color: #6f5510;
+  background: rgba(245, 216, 138, 0.22) !important;
+  color: #8b6914 !important;
+}
+
+.admin-main .el-button--default:not(.is-link):not(.is-text),
+.admin-shell .el-message-box__btns .el-button--default,
+.admin-shell .el-dialog__footer .el-button--default {
+  --el-button-bg-color: #f0f3fa;
+  --el-button-border-color: transparent;
+  --el-button-text-color: var(--ink);
+  --el-button-hover-bg-color: #e6ebf4;
+  --el-button-hover-border-color: transparent;
+  --el-button-hover-text-color: var(--ink);
+  background: #f0f3fa !important;
+  color: var(--ink) !important;
+}
+
+.admin-main .el-button--success:not(.is-link):not(.is-text),
+.admin-shell .el-dialog__footer .el-button--success:not(.is-link):not(.is-text) {
+  --el-button-border-color: transparent;
+  --el-button-hover-border-color: transparent;
+  --el-button-active-border-color: transparent;
+  background: #4e8b64 !important;
+  color: #fff !important;
+}
+
+.admin-main .el-button--success:not(.is-link):not(.is-text):hover,
+.admin-shell .el-dialog__footer .el-button--success:not(.is-link):not(.is-text):hover {
+  background: #3a8f5c !important;
+}
+
+.admin-main .el-button--warning:not(.is-link):not(.is-text) {
+  --el-button-border-color: transparent;
+  --el-button-hover-border-color: transparent;
+  --el-button-active-border-color: transparent;
+  background: #d4a030 !important;
+  color: #fff !important;
+}
+
+.admin-main .el-button--warning:not(.is-link):not(.is-text):hover {
+  background: #b8860b !important;
+}
+
+.admin-main .el-button--danger:not(.is-link):not(.is-text),
+.admin-shell .el-dialog__footer .el-button--danger:not(.is-link):not(.is-text) {
+  --el-button-border-color: transparent;
+  --el-button-hover-border-color: transparent;
+  --el-button-active-border-color: transparent;
+  background: #d95f73 !important;
+  color: #fff !important;
+}
+
+.admin-main .el-button--danger:not(.is-link):not(.is-text):hover,
+.admin-shell .el-dialog__footer .el-button--danger:not(.is-link):not(.is-text):hover {
+  background: #c95165 !important;
+}
+
+/* ---------- 列表操作列：实心小按钮（无边框） ---------- */
+.admin-main .el-table .el-button.is-link,
+.admin-main .el-table .el-button.is-text {
+  height: 26px;
+  min-height: 26px;
+  padding: 0 10px;
+  margin: 0;
+  border: none !important;
+  border-radius: var(--admin-btn-radius);
+  background: var(--admin-btn-bg) !important;
+  box-shadow: none !important;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.admin-main .el-table .el-button.is-link::after,
+.admin-main .el-table .el-button.is-text::after {
+  display: none !important;
+}
+
+.admin-main .el-table .el-button--primary.is-link,
+.admin-main .el-table .el-button--primary.is-text {
+  color: var(--admin-btn-text) !important;
+  background: var(--admin-btn-bg) !important;
+}
+
+.admin-main .el-table .el-button--primary.is-link:hover,
+.admin-main .el-table .el-button--primary.is-text:hover,
+.admin-main .el-table .el-button--primary.is-link:focus,
+.admin-main .el-table .el-button--primary.is-text:focus {
+  color: var(--admin-btn-text) !important;
+  background: var(--admin-btn-hover-bg) !important;
+  text-decoration: none;
+}
+
+.admin-main .el-table .el-button--success.is-link,
+.admin-main .el-table .el-button--success.is-text {
+  color: #fff !important;
+  background: #4e8b64 !important;
+}
+
+.admin-main .el-table .el-button--success.is-link:hover,
+.admin-main .el-table .el-button--success.is-text:hover {
+  color: #fff !important;
+  background: #3a8f5c !important;
+  text-decoration: none;
+}
+
+.admin-main .el-table .el-button--warning.is-link,
+.admin-main .el-table .el-button--warning.is-text {
+  color: #fff !important;
+  background: #d4a030 !important;
+}
+
+.admin-main .el-table .el-button--warning.is-link:hover,
+.admin-main .el-table .el-button--warning.is-text:hover {
+  color: #fff !important;
+  background: #b8860b !important;
+  text-decoration: none;
+}
+
+.admin-main .el-table .el-button--danger.is-link,
+.admin-main .el-table .el-button--danger.is-text {
+  color: #fff !important;
+  background: #d95f73 !important;
+}
+
+.admin-main .el-table .el-button--danger.is-link:hover,
+.admin-main .el-table .el-button--danger.is-text:hover {
+  color: #fff !important;
+  background: #c95165 !important;
+  text-decoration: none;
+}
+
+.admin-main .el-table .el-button--info.is-link,
+.admin-main .el-table .el-button--info.is-text {
+  color: var(--ink) !important;
+  background: #eef2f8 !important;
+}
+
+.admin-main .el-table .el-space {
+  gap: 14px !important;
+  flex-wrap: wrap;
+}
+
+.admin-main .el-table .table-actions-column .cell {
+  white-space: normal;
+}
+
+/* ---------- 标签 / 分页 ---------- */
+.admin-main .el-tag {
+  --el-tag-bg-color: rgba(245, 216, 138, 0.18);
+  --el-tag-border-color: rgba(200, 168, 90, 0.38);
+  --el-tag-text-color: #a67c2e;
+}
+
+.admin-main .el-tag.el-tag--success {
+  --el-tag-bg-color: rgba(58, 143, 92, 0.18);
+  --el-tag-border-color: rgba(58, 143, 92, 0.4);
+  --el-tag-text-color: #7dcea0;
+}
+
+.admin-main .el-tag.el-tag--danger {
+  --el-tag-bg-color: rgba(192, 57, 43, 0.18);
+  --el-tag-border-color: rgba(192, 57, 43, 0.4);
+  --el-tag-text-color: #e8847a;
+}
+
+.admin-main .el-pagination.is-background .btn-prev,
+.admin-main .el-pagination.is-background .btn-next,
+.admin-main .el-pagination.is-background .el-pager li {
+  background: #f0f3fa !important;
+  border: none !important;
+  color: var(--ink) !important;
+  border-radius: var(--admin-btn-radius);
+}
+
+.admin-main .el-pagination.is-background .btn-prev:hover,
+.admin-main .el-pagination.is-background .btn-next:hover,
+.admin-main .el-pagination.is-background .el-pager li:hover {
+  background: #e6ebf4 !important;
+  color: var(--ink) !important;
+}
+
+.admin-main .el-pagination.is-background .el-pager li.is-active {
+  background: var(--admin-btn-bg) !important;
+  color: var(--admin-btn-text) !important;
+  font-weight: 700;
+  box-shadow: none !important;
+}
+
+/* 表格单元格白底（覆盖下方透明兜底规则，修复固定列透底） */
+#app .admin-shell .admin-frame .el-main.admin-main .el-table th.el-table__cell,
+#app .admin-shell .admin-frame .el-main.admin-main .el-table td.el-table__cell,
+#app .admin-shell .admin-frame .el-main.admin-main .el-table tr,
+#app .admin-shell .admin-frame .el-main.admin-main .el-table-fixed-column--right,
+#app .admin-shell .admin-frame .el-main.admin-main .el-table-fixed-column--left,
+#app .admin-shell .admin-frame .el-main.admin-main .el-table__fixed-right,
+#app .admin-shell .admin-frame .el-main.admin-main .el-table__fixed-right-patch {
+  background: var(--admin-table-bg) !important;
+  background-color: var(--admin-table-bg) !important;
+}
+
+#app .admin-shell .admin-frame .el-main.admin-main .el-table th.el-table__cell,
+#app .admin-shell .admin-frame .el-main.admin-main .el-table th.el-table-fixed-column--right,
+#app .admin-shell .admin-frame .el-main.admin-main .el-table th.el-table-fixed-column--left {
+  background: #f8f9fc !important;
+  background-color: #f8f9fc !important;
+}
+
+/* 最高优先级：内容区内 EP 容器组件禁止铺底（保留工作区外层底色） */
+#app .admin-shell .admin-frame .el-main.admin-main,
+#app .admin-shell .admin-frame .el-main.admin-main .el-card,
+#app .admin-shell .admin-frame .el-main.admin-main .page-card:not(.page-card--plain),
+#app .admin-shell .admin-frame .el-main.admin-main .el-card__header,
+#app .admin-shell .admin-frame .el-main.admin-main .el-card__body,
+#app .admin-shell .admin-frame .el-main.admin-main .el-table,
+#app .admin-shell .admin-frame .el-main.admin-main .el-table__inner-wrapper,
+#app .admin-shell .admin-frame .el-main.admin-main .el-table__body-wrapper,
+#app .admin-shell .admin-frame .el-main.admin-main .el-table__header-wrapper,
+#app .admin-shell .admin-frame .el-main.admin-main .el-form,
+#app .admin-shell .admin-frame .el-main.admin-main .search-grid {
+  background: none !important;
+  background-color: transparent !important;
+  --el-card-bg-color: transparent !important;
+  --el-fill-color-blank: transparent !important;
+}
